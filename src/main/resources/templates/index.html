@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Digital Wallet Transaction Log</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        h1, h2 { color: #333; }
+        form { margin-bottom: 30px; }
+        input, select { margin: 5px 0; padding: 8px; width: 300px; display: block; }
+        button { padding: 10px 20px; background-color: #4CAF50; color: white; border: none; cursor: pointer; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background-color: #4CAF50; color: white; }
+        tr:nth-child(even) { background-color: #f2f2f2; }
+        .error { color: red; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <h1>Digital Wallet Transaction Log</h1>
+
+    <p th:if="${error}" class="error" th:text="${error}"></p>
+
+    <h2>Wallet Transaction Form</h2>
+    <form action="/save" method="post">
+        <input type="text" name="userName" placeholder="User Name" required/>
+        <input type="text" name="walletId" placeholder="Wallet ID" required/>
+        <select name="transactionType">
+            <option value="Credit">Credit</option>
+            <option value="Debit">Debit</option>
+        </select>
+        <input type="number" name="amount" placeholder="Amount" step="0.01" required/>
+        <input type="text" name="description" placeholder="Description" required/>
+        <button type="submit">Submit</button>
+    </form>
+
+    <h2>Transaction Log</h2>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>User Name</th>
+            <th>Wallet ID</th>
+            <th>Transaction Type</th>
+            <th>Amount</th>
+            <th>Description</th>
+            <th>Transaction Time</th>
+        </tr>
+        <tr th:each="t : ${transactions}">
+            <td th:text="${t.id}"></td>
+            <td th:text="${t.userName}"></td>
+            <td th:text="${t.walletId}"></td>
+            <td th:text="${t.transactionType}"></td>
+            <td th:text="${t.amount}"></td>
+            <td th:text="${t.description}"></td>
+            <td th:text="${t.transactionTime}"></td>
+        </tr>
+    </table>
+
+</body>
+</html>
